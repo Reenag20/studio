@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -34,10 +33,10 @@ export default function LoginPage() {
       <Card className="w-full max-w-md border-none shadow-2xl relative z-10 bg-white/80 backdrop-blur-sm">
         <CardHeader className="space-y-2 text-center">
           <div className="flex justify-center mb-4">
-            <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center font-bold text-white text-2xl shadow-lg">P</div>
+            <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center font-bold text-white text-2xl shadow-lg">A</div>
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight">Welcome Back</CardTitle>
-          <CardDescription>Enter your credentials to access Presync Attendance</CardDescription>
+          <CardDescription>Enter your credentials to access AttendHub Minder</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <Tabs defaultValue="Faculty" onValueChange={(v) => setRole(v as any)}>
@@ -71,7 +70,7 @@ export default function LoginPage() {
       </Card>
       
       <div className="fixed bottom-4 right-4 text-xs font-medium text-primary/60 tracking-widest uppercase">
-        PRESYNC &copy; 2024
+        AttendHub Minder &copy; 2024
       </div>
     </div>
   );

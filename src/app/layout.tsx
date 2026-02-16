@@ -1,9 +1,8 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PRESYNC | Attendance Management',
+  title: 'AttendHub Minder | Attendance Management',
   description: 'Clean, efficient attendance tracking system.',
 };
 

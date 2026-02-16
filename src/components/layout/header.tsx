@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Bell, Search, User } from 'lucide-react';
@@ -11,8 +10,8 @@ export function DashboardHeader() {
     <header className="h-16 border-b bg-white flex items-center justify-between px-6 fixed top-0 right-0 left-0 z-20">
       <div className="flex items-center gap-8">
         <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded bg-primary flex items-center justify-center font-bold text-white">P</div>
-          <span className="font-headline font-bold text-xl tracking-tight text-foreground">PRESYNC</span>
+          <div className="h-8 w-8 rounded bg-primary flex items-center justify-center font-bold text-white">A</div>
+          <span className="font-headline font-bold text-xl tracking-tight text-foreground">AttendHub Minder</span>
         </div>
         <div className="hidden md:flex relative w-64">
           <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
