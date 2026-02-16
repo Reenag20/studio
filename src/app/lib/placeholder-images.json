@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "student-1",
+      "description": "Student avatar",
+      "imageUrl": "https://picsum.photos/seed/std1/200/200",
+      "imageHint": "student person"
+    },
+    {
+      "id": "student-2",
+      "description": "Student avatar",
+      "imageUrl": "https://picsum.photos/seed/std2/200/200",
+      "imageHint": "student person"
+    },
+    {
+      "id": "faculty-1",
+      "description": "Faculty avatar",
+      "imageUrl": "https://picsum.photos/seed/fac1/200/200",
+      "imageHint": "teacher person"
+    }
+  ]
+}
