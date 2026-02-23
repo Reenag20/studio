@@ -40,7 +40,7 @@ export default function DashboardPage() {
     },
     { 
       id: 2, 
-      text: "New student Bob Roberts added", 
+      text: "New student Rahul Sharma added", 
       time: "2 hours ago", 
       icon: Users, 
       color: "text-blue-500",
@@ -48,7 +48,7 @@ export default function DashboardPage() {
     },
     { 
       id: 3, 
-      text: "Low attendance alert for Charlie Davis", 
+      text: "Low attendance alert for Vikram Singh", 
       time: "4 hours ago", 
       icon: AlertTriangle, 
       color: "text-amber-500",

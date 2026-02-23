@@ -21,12 +21,12 @@ export interface AttendanceRecord {
 }
 
 export const INITIAL_STUDENTS: Student[] = [
-  { id: 'S1001', name: 'Alice Thompson', department: 'Computer Science', class: 'BS-CS', section: 'A', email: 'alice@example.com', contact: '123-456-7890', status: 'Active', overallAttendance: 92 },
-  { id: 'S1002', name: 'Bob Roberts', department: 'Computer Science', class: 'BS-CS', section: 'A', email: 'bob@example.com', contact: '123-456-7891', status: 'Active', overallAttendance: 68 },
-  { id: 'S1003', name: 'Charlie Davis', department: 'Mechanical Eng.', class: 'BS-ME', section: 'B', email: 'charlie@example.com', contact: '123-456-7892', status: 'Active', overallAttendance: 85 },
-  { id: 'S1004', name: 'Diana Prince', department: 'Mechanical Eng.', class: 'BS-ME', section: 'B', email: 'diana@example.com', contact: '123-456-7893', status: 'Active', overallAttendance: 74 },
-  { id: 'S1005', name: 'Ethan Hunt', department: 'Computer Science', class: 'BS-CS', section: 'C', email: 'ethan@example.com', contact: '123-456-7894', status: 'Active', overallAttendance: 95 },
-  { id: 'S1006', name: 'Fiona Gallagher', department: 'Electrical Eng.', class: 'BS-EE', section: 'A', email: 'fiona@example.com', contact: '123-456-7895', status: 'Inactive', overallAttendance: 45 },
+  { id: 'S1001', name: 'Ananya Iyer', department: 'Computer Science', class: 'BS-CS', section: 'A', email: 'ananya.iyer@university.edu', contact: '98765-43210', status: 'Active', overallAttendance: 92 },
+  { id: 'S1002', name: 'Rahul Sharma', department: 'Computer Science', class: 'BS-CS', section: 'A', email: 'rahul.sharma@university.edu', contact: '98765-43211', status: 'Active', overallAttendance: 68 },
+  { id: 'S1003', name: 'Vikram Singh', department: 'Mechanical Eng.', class: 'BS-ME', section: 'B', email: 'vikram.singh@university.edu', contact: '98765-43212', status: 'Active', overallAttendance: 85 },
+  { id: 'S1004', name: 'Priya Patel', department: 'Mechanical Eng.', class: 'BS-ME', section: 'B', email: 'priya.patel@university.edu', contact: '98765-43213', status: 'Active', overallAttendance: 74 },
+  { id: 'S1005', name: 'Aarav Mehta', department: 'Computer Science', class: 'BS-CS', section: 'C', email: 'aarav.mehta@university.edu', contact: '98765-43214', status: 'Active', overallAttendance: 95 },
+  { id: 'S1006', name: 'Sneha Reddy', department: 'Electrical Eng.', class: 'BS-EE', section: 'A', email: 'sneha.reddy@university.edu', contact: '98765-43215', status: 'Inactive', overallAttendance: 45 },
 ];
 
 export const SUBJECTS = [

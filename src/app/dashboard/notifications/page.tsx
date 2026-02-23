@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
@@ -17,11 +18,11 @@ interface Notification {
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<Notification[]>([
-    { id: 1, title: "Low Attendance Alert", description: "Charlie Davis (S1003) has dropped below 75% attendance threshold in BS-CS Sec A.", time: "2 hours ago", type: 'alert', read: false },
+    { id: 1, title: "Low Attendance Alert", description: "Rahul Sharma (S1002) has dropped below 75% attendance threshold in BS-CS Sec A.", time: "2 hours ago", type: 'alert', read: false },
     { id: 2, title: "Monthly Report Ready", description: "The attendance report for March 2024 has been generated and is ready for download.", time: "5 hours ago", type: 'info', read: false },
     { id: 3, title: "Class Schedule Updated", description: "The Wednesday session for BS-CS Section B has been moved to Room 402.", time: "1 day ago", type: 'info', read: true },
     { id: 4, title: "System Maintenance", description: "AttendHub Minder will be offline for scheduled maintenance on Sunday at 2:00 AM.", time: "2 days ago", type: 'alert', read: true },
-    { id: 5, title: "New Enrollment", description: "Bob Roberts has been successfully registered to the database.", time: "3 days ago", type: 'success', read: true },
+    { id: 5, title: "New Enrollment", description: "Sneha Reddy has been successfully registered to the database.", time: "3 days ago", type: 'success', read: true },
   ]);
 
   const markAllRead = () => {
