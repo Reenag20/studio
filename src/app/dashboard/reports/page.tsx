@@ -4,7 +4,7 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { FileText, Download, TrendingUp, Users, Calendar, BarChart3, PieChart as PieChartIcon, CheckCircle2 } from 'lucide-react';
+import { FileText, Download, TrendingUp, Users, Calendar, BarChart3, PieChart as PieChartIcon, CheckCircle2, ArrowRight } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { useToast } from '@/hooks/use-toast';
 
@@ -55,11 +55,14 @@ export default function ReportsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-none shadow-sm">
+        <Card className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-green-500" />
-              Monthly Growth
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-green-500" />
+                Monthly Growth
+              </div>
+              <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all text-primary translate-x-[-4px] group-hover:translate-x-0" />
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -67,11 +70,14 @@ export default function ReportsPage() {
             <p className="text-xs text-muted-foreground mt-1">compared to last semester</p>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm">
+        <Card className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <Users className="h-4 w-4 text-primary" />
-              Peak Attendance
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Users className="h-4 w-4 text-primary" />
+                Peak Attendance
+              </div>
+              <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all text-primary translate-x-[-4px] group-hover:translate-x-0" />
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -79,11 +85,14 @@ export default function ReportsPage() {
             <p className="text-xs text-muted-foreground mt-1">Highest presence at 9:00 AM</p>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm">
+        <Card className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-secondary" />
-              Total Sessions
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Calendar className="h-4 w-4 text-secondary" />
+                Total Sessions
+              </div>
+              <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all text-primary translate-x-[-4px] group-hover:translate-x-0" />
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -160,26 +169,35 @@ export default function ReportsPage() {
                 <CardDescription>Critical areas requiring attention.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-destructive/5 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-destructive/5 rounded-xl cursor-pointer hover:bg-destructive/10 transition-colors group">
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-destructive" />
                     <span className="text-sm font-medium">Critical Attendance</span>
                   </div>
-                  <span className="text-sm font-bold text-destructive">12 Students</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-destructive">12 Students</span>
+                    <ArrowRight className="h-3 w-3 text-destructive opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                  </div>
                 </div>
-                <div className="flex items-center justify-between p-4 bg-amber-500/5 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-amber-500/5 rounded-xl cursor-pointer hover:bg-amber-500/10 transition-colors group">
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-amber-500" />
                     <span className="text-sm font-medium">Frequent Lates</span>
                   </div>
-                  <span className="text-sm font-bold text-amber-600">8 Students</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-amber-600">8 Students</span>
+                    <ArrowRight className="h-3 w-3 text-amber-600 opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                  </div>
                 </div>
-                <div className="flex items-center justify-between p-4 bg-primary/5 rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-primary/5 rounded-xl cursor-pointer hover:bg-primary/10 transition-colors group">
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-primary" />
                     <span className="text-sm font-medium">Perfect Records</span>
                   </div>
-                  <span className="text-sm font-bold text-primary">24 Students</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-primary">24 Students</span>
+                    <ArrowRight className="h-3 w-3 text-primary opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                  </div>
                 </div>
               </CardContent>
             </Card>
