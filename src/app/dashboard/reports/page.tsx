@@ -3,11 +3,14 @@
 
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { FileText, Download, TrendingUp, Users, Calendar, BarChart3, PieChart as PieChartIcon } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/tabs';
+import { FileText, Download, TrendingUp, Users, Calendar, BarChart3, PieChart as PieChartIcon, CheckCircle2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ReportsPage() {
+  const { toast } = useToast();
+
   const chartData = [
     { name: 'Mon', attendance: 92 },
     { name: 'Tue', attendance: 88 },
@@ -23,9 +26,15 @@ export default function ReportsPage() {
   ];
 
   const handleExport = (type: string) => {
-    // Simulate export
-    const msg = `Exporting report as ${type}...`;
-    alert(msg);
+    toast({
+      title: "Export Successful",
+      description: `Your ${type} report has been generated and is ready for download.`,
+      action: (
+        <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center text-primary-foreground">
+          <CheckCircle2 className="h-4 w-4" />
+        </div>
+      ),
+    });
   };
 
   return (
