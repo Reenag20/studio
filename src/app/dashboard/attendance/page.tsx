@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -9,11 +8,12 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Search, Save, CheckCircle, RotateCcw, Filter } from 'lucide-react';
+import { Search, Save, CheckCircle, RotateCcw, Filter, Check } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { toast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AttendancePage() {
+  const { toast } = useToast();
   const [students, setStudents] = useState(INITIAL_STUDENTS);
   const [attendance, setAttendance] = useState<Record<string, 'Present' | 'Absent' | 'Late'>>(
     Object.fromEntries(INITIAL_STUDENTS.map(s => [s.id, 'Present']))
@@ -34,13 +34,19 @@ export default function AttendancePage() {
 
   const handleSubmit = () => {
     setIsSubmitting(true);
+    // Simulating a database write
     setTimeout(() => {
       setIsSubmitting(false);
       toast({
-        title: "Attendance Saved",
-        description: `Marked attendance for ${filteredStudents.length} students.`,
+        title: "Attendance Saved Successfully",
+        description: `Marked attendance for ${filteredStudents.length} students in BS-CS Section A.`,
+        action: (
+          <div className="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center text-white">
+            <Check className="h-4 w-4" />
+          </div>
+        ),
       });
-    }, 1000);
+    }, 800);
   };
 
   return (
@@ -54,8 +60,12 @@ export default function AttendancePage() {
           <Button variant="outline" className="bg-white shadow-sm border-none flex gap-2">
             <Filter className="h-4 w-4" /> Filter
           </Button>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm flex gap-2" onClick={handleSubmit} disabled={isSubmitting}>
-            <Save className="h-4 w-4" /> Save Session
+          <Button 
+            className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm flex gap-2" 
+            onClick={handleSubmit} 
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Saving..." : <><Save className="h-4 w-4" /> Save Session</>}
           </Button>
         </div>
       </div>
