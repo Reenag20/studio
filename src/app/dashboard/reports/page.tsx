@@ -7,6 +7,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { FileText, Download, TrendingUp, Users, Calendar, BarChart3, PieChart as PieChartIcon, CheckCircle2, ArrowRight } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 export default function ReportsPage() {
   const { toast } = useToast();
@@ -37,6 +38,13 @@ export default function ReportsPage() {
     });
   };
 
+  const handleDeepDive = (metric: string) => {
+    toast({
+      title: "Opening Analysis",
+      description: `Loading detailed analytics for ${metric}...`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -55,7 +63,10 @@ export default function ReportsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group">
+        <Card 
+          className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group"
+          onClick={() => handleDeepDive('Monthly Growth')}
+        >
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -70,7 +81,10 @@ export default function ReportsPage() {
             <p className="text-xs text-muted-foreground mt-1">compared to last semester</p>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group">
+        <Card 
+          className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group"
+          onClick={() => handleDeepDive('Peak Attendance')}
+        >
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -85,7 +99,10 @@ export default function ReportsPage() {
             <p className="text-xs text-muted-foreground mt-1">Highest presence at 9:00 AM</p>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group">
+        <Card 
+          className="border-none shadow-sm hover:shadow-md transition-all cursor-pointer group"
+          onClick={() => handleDeepDive('Total Sessions')}
+        >
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -169,36 +186,42 @@ export default function ReportsPage() {
                 <CardDescription>Critical areas requiring attention.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-destructive/5 rounded-xl cursor-pointer hover:bg-destructive/10 transition-colors group">
-                  <div className="flex items-center gap-3">
-                    <div className="h-2 w-2 rounded-full bg-destructive" />
-                    <span className="text-sm font-medium">Critical Attendance</span>
+                <Link href="/dashboard/students?filter=critical" className="block">
+                  <div className="flex items-center justify-between p-4 bg-destructive/5 rounded-xl cursor-pointer hover:bg-destructive/10 transition-colors group">
+                    <div className="flex items-center gap-3">
+                      <div className="h-2 w-2 rounded-full bg-destructive" />
+                      <span className="text-sm font-medium">Critical Attendance</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-destructive">12 Students</span>
+                      <ArrowRight className="h-3 w-3 text-destructive opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-destructive">12 Students</span>
-                    <ArrowRight className="h-3 w-3 text-destructive opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                </Link>
+                <Link href="/dashboard/students?filter=late" className="block">
+                  <div className="flex items-center justify-between p-4 bg-amber-500/5 rounded-xl cursor-pointer hover:bg-amber-500/10 transition-colors group">
+                    <div className="flex items-center gap-3">
+                      <div className="h-2 w-2 rounded-full bg-amber-500" />
+                      <span className="text-sm font-medium">Frequent Lates</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-amber-600">8 Students</span>
+                      <ArrowRight className="h-3 w-3 text-amber-600 opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-amber-500/5 rounded-xl cursor-pointer hover:bg-amber-500/10 transition-colors group">
-                  <div className="flex items-center gap-3">
-                    <div className="h-2 w-2 rounded-full bg-amber-500" />
-                    <span className="text-sm font-medium">Frequent Lates</span>
+                </Link>
+                <Link href="/dashboard/students?filter=perfect" className="block">
+                  <div className="flex items-center justify-between p-4 bg-primary/5 rounded-xl cursor-pointer hover:bg-primary/10 transition-colors group">
+                    <div className="flex items-center gap-3">
+                      <div className="h-2 w-2 rounded-full bg-primary" />
+                      <span className="text-sm font-medium">Perfect Records</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-primary">24 Students</span>
+                      <ArrowRight className="h-3 w-3 text-primary opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-amber-600">8 Students</span>
-                    <ArrowRight className="h-3 w-3 text-amber-600 opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
-                  </div>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-primary/5 rounded-xl cursor-pointer hover:bg-primary/10 transition-colors group">
-                  <div className="flex items-center gap-3">
-                    <div className="h-2 w-2 rounded-full bg-primary" />
-                    <span className="text-sm font-medium">Perfect Records</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-primary">24 Students</span>
-                    <ArrowRight className="h-3 w-3 text-primary opacity-0 group-hover:opacity-100 transition-all translate-x-[-4px] group-hover:translate-x-0" />
-                  </div>
-                </div>
+                </Link>
               </CardContent>
             </Card>
           </div>
