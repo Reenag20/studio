@@ -75,12 +75,12 @@ export function DashboardHeader() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-3 px-2 h-10 hover:bg-muted/50 transition-colors">
                 <div className="text-right hidden sm:block">
-                  <p className="text-sm font-medium leading-none">Prof. John Doe</p>
+                  <p className="text-sm font-medium leading-none">Prof. Reena</p>
                   <p className="text-xs text-muted-foreground mt-1">Faculty Member</p>
                 </div>
                 <Avatar className="h-8 w-8 border">
-                  <AvatarImage src="https://picsum.photos/seed/faculty/32/32" />
-                  <AvatarFallback>JD</AvatarFallback>
+                  <AvatarImage src="https://picsum.photos/seed/reena/32/32" />
+                  <AvatarFallback>R</AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
