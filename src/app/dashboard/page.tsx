@@ -1,14 +1,34 @@
 
 "use client";
 
+import { useMemo } from 'react';
 import { Users, UserMinus, UserCheck, AlertTriangle, CalendarDays, ArrowRight } from 'lucide-react';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { AISummary } from '@/components/dashboard/ai-summary';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { INITIAL_STUDENTS } from '@/app/lib/store';
 
 export default function DashboardPage() {
+  // Calculate dynamic stats from the store
+  const stats = useMemo(() => {
+    const total = INITIAL_STUDENTS.length;
+    const avgAttendance = INITIAL_STUDENTS.reduce((acc, s) => acc + s.overallAttendance, 0) / total;
+    const belowThreshold = INITIAL_STUDENTS.filter(s => s.overallAttendance < 75).length;
+    
+    // For "Absentees Today", we'll simulate a value based on the data 
+    // In a real app, this would come from a daily attendance table
+    const absenteesToday = Math.floor(total * 0.15); 
+
+    return {
+      total,
+      avgAttendance: avgAttendance.toFixed(1),
+      belowThreshold,
+      absenteesToday
+    };
+  }, []);
+
   const recentActivities = [
     { id: 1, text: "Attendance marked for BS-CS Sec A", time: "10 minutes ago", icon: UserCheck, color: "text-green-500" },
     { id: 2, text: "New student Bob Roberts added", time: "2 hours ago", icon: Users, color: "text-blue-500" },
@@ -18,7 +38,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard Overview</h1>
           <p className="text-muted-foreground mt-1">Quick summary of today's status across all departments.</p>
@@ -32,29 +52,37 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard 
-          label="Total Students" 
-          value="1,248" 
-          icon={Users} 
-          trend={{ value: 4, isUp: true }} 
-        />
-        <StatCard 
-          label="Average Attendance" 
-          value="88.2%" 
-          icon={UserCheck} 
-          trend={{ value: 2.1, isUp: false }} 
-        />
-        <StatCard 
-          label="Absentees Today" 
-          value="42" 
-          icon={UserMinus} 
-        />
-        <StatCard 
-          label="Below Threshold" 
-          value="18" 
-          description="Students under 75%"
-          icon={AlertTriangle} 
-        />
+        <Link href="/dashboard/students" className="block transition-transform hover:scale-[1.02]">
+          <StatCard 
+            label="Total Students" 
+            value={stats.total} 
+            icon={Users} 
+            trend={{ value: 4, isUp: true }} 
+          />
+        </Link>
+        <Link href="/dashboard/reports" className="block transition-transform hover:scale-[1.02]">
+          <StatCard 
+            label="Average Attendance" 
+            value={`${stats.avgAttendance}%`} 
+            icon={UserCheck} 
+            trend={{ value: 1.2, isUp: false }} 
+          />
+        </Link>
+        <Link href="/dashboard/attendance" className="block transition-transform hover:scale-[1.02]">
+          <StatCard 
+            label="Absentees Today" 
+            value={stats.absenteesToday} 
+            icon={UserMinus} 
+          />
+        </Link>
+        <Link href="/dashboard/students" className="block transition-transform hover:scale-[1.02]">
+          <StatCard 
+            label="Below Threshold" 
+            value={stats.belowThreshold} 
+            description="Students under 75%"
+            icon={AlertTriangle} 
+          />
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
