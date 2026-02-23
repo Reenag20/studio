@@ -63,7 +63,9 @@ export function DashboardHeader() {
               ))}
             </div>
             <div className="p-2 border-t">
-              <Button variant="ghost" className="w-full text-xs text-primary h-8">View All Notifications</Button>
+              <Button variant="ghost" className="w-full text-xs text-primary h-8" asChild>
+                <Link href="/dashboard/notifications">View All Notifications</Link>
+              </Button>
             </div>
           </PopoverContent>
         </Popover>
